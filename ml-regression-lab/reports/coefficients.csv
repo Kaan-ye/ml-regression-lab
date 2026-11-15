@@ -1,0 +1,9 @@
+feature,coefficient,abs_coefficient
+Latitude,-0.8969,0.8969
+Longitude,-0.8698,0.8698
+MedInc,0.8544,0.8544
+AveBedrms,0.3393,0.3393
+AveRooms,-0.2944,0.2944
+HouseAge,0.1225,0.1225
+AveOccup,-0.0408,0.0408
+Population,-0.0023,0.0023

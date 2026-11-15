@@ -1,0 +1,26 @@
+# Dataset — downloaded on first run, never committed
+data/
+
+# Everything under reports/ is generated, but it IS committed on purpose: the
+# figures are what make the README render on GitHub for anyone who has not run
+# the code. Re-run scripts/run_experiments.py and commit the updated files
+# whenever the models change.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
