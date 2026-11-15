@@ -1,0 +1,5 @@
+{
+  "selected_model": "Seasonal d=2",
+  "criterion": "mean forward-validation RMSE",
+  "seed": 42
+}

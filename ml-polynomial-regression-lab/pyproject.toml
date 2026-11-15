@@ -1,0 +1,22 @@
+[project]
+name = "ml-polynomial-regression-lab"
+version = "0.1.0"
+description = "Polynomial regression on reproducible synthetic seasonal CO2 data"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]     # sys.path is extended before the local imports
+"tests/*" = ["E402"]
+"notebooks/*" = ["E402"]   # notebooks set up sys.path in their first cell
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
