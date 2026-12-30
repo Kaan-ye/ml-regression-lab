@@ -1,0 +1,5 @@
+model,train_accuracy,test_accuracy
+Logistic regression,0.8695,0.6970
+Neural network (tuned),0.9995,0.9272
+RBF SVM,1.0000,0.9616
+"KNN, k = 5",0.9800,0.9654

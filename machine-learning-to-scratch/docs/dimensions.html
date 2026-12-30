@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensionality reduction</title>
+<meta name="claude:search" content="Dimensionality reduction study page: PCA, LDA, t-SNE. Explains each algorithm with figures, results and what was learned, on simulated data.">
+<meta name="description" content="Dimensionality reduction study page: PCA, LDA, t-SNE. Explains each algorithm with figures, results and what was learned, on simulated data.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="scroll" aria-label="Pages"><a href="index.html">Overview</a><a href="data.html">The data</a><a href="regression.html">Regression</a><a href="classification.html">Classification</a><a href="trees.html">Trees and ensembles</a><a href="clustering.html">Clustering</a><a href="dimensions.html" aria-current=page>Dimensionality reduction</a><a href="neural.html">Neural networks</a></nav>
+<header class="band top"><h1>Dimensionality reduction</h1><p>Turning many columns into a few that can be seen.</p><div class="chips"><a href="#pca">PCA</a><a href="#lda">LDA</a><a href="#tsne">t-SNE</a></div></header><section class="band model" id="pca">
+<h2>PCA</h2>
+<p class="question">Do twelve test scores really measure twelve different things?</p>
+<div class="split">
+<div><h3>How it works</h3><p>Find the directions in which the data vary most and keep only the first few.</p>
+<p>Data: <a href="data.html#scores">Test scores</a>, generated for this project.</p>
+<div class="bars"><p>Spatial ability recovered (R²), higher is better</p><div class="bar ref"><span>Without scaling</span><i><b style="width:59.5%"></b></i><strong>0.60</strong></div><div class="bar model"><span>With scaling</span><i><b style="width:87.9%"></b></i><strong>0.88</strong></div></div></div>
+<div class="learned"><h3>What I learned</h3><ul><li>Three components are enough to read all three hidden abilities.</li><li>Without scaling the first component takes 96% of the variance and is only the test in milliseconds.</li><li>Shuffled data are a simple reference for how many components are real.</li></ul><h3>Where it reaches its limit</h3><p>Components are mixtures of the abilities. PCA looks for variance, not for meaning.</p></div>
+</div>
+
+<div class="shots"><figure class="shot wide"><button type="button" aria-label="Enlarge figure"><img src="assets/figures/pca-01_variance.png" width="1634" height="585" loading="lazy" alt="Only three components lie above the line of shuffled data."></button><figcaption>Only three components lie above the line of shuffled data.</figcaption></figure><figure class="shot"><button type="button" aria-label="Enlarge figure"><img src="assets/figures/pca-02_loadings.png" width="927" height="753" loading="lazy" alt="The first component is a general level, the others separate the kinds of tests."></button><figcaption>The first component is a general level, the others separate the kinds of tests.</figcaption></figure></div>
+<details><summary>All results in numbers</summary><div class="scroll"><table><thead><tr><th>method</th><th>first component share</th><th>r2 verbal</th><th>r2 numerical</th><th>r2 spatial</th></tr></thead><tbody><tr><td>PCA, unscaled</td><td>0.961</td><td>0.956</td><td>0.922</td><td>0.595</td></tr><tr><td>PCA, scaled</td><td>0.378</td><td>0.955</td><td>0.921</td><td>0.879</td></tr></tbody></table></div></details>
+<p class="source">Notebook: <code>notebooks/05_dimensionality_reduction/01_pca.ipynb</code></p>
+</section><section class="band model" id="lda">
+<h2>LDA</h2>
+<p class="question">Which two views of six measurements separate three grain varieties best?</p>
+<div class="split">
+<div><h3>How it works</h3><p>It uses the class labels and looks for directions in which the classes lie far apart.</p>
+<p>Data: <a href="data.html#grains">Grains</a>, generated for this project.</p>
+<div class="bars"><p>Accuracy with two components, higher is better</p><div class="bar ref"><span>Two PCA components</span><i><b style="width:59.8%"></b></i><strong>0.60</strong></div><div class="bar model"><span>Two LDA components</span><i><b style="width:88.4%"></b></i><strong>0.88</strong></div><div class="bar best"><span>Best possible</span><i><b style="width:89.1%"></b></i><strong>0.89</strong></div></div></div>
+<div class="learned"><h3>What I learned</h3><ul><li>The directions with the most variance need not be the useful ones.</li><li>Two LDA components keep nearly everything, two PCA components lose a lot.</li><li>A beautiful plot can be made from pure noise, so I always check on new rows.</li></ul><h3>Where it reaches its limit</h3><p>It gives at most one component fewer than there are classes, and its borders are straight.</p></div>
+</div>
+
+<div class="shots"><figure class="shot wide"><button type="button" aria-label="Enlarge figure"><img src="assets/figures/lda-01_projections.png" width="1484" height="689" loading="lazy" alt="PCA shows the size of the grains, LDA shows the variety."></button><figcaption>PCA shows the size of the grains, LDA shows the variety.</figcaption></figure><figure class="shot wide"><button type="button" aria-label="Enlarge figure"><img src="assets/figures/lda-02_noise.png" width="1484" height="689" loading="lazy" alt="Random labels: perfect groups on the training rows, nothing on new rows."></button><figcaption>Random labels: perfect groups on the training rows, nothing on new rows.</figcaption></figure></div>
+<details><summary>All results in numbers</summary><div class="scroll"><table><thead><tr><th>method</th><th>accuracy</th></tr></thead><tbody><tr><td>PCA (2 components) + KNN</td><td>0.598</td></tr><tr><td>LDA (2 components) + KNN</td><td>0.884</td></tr><tr><td>LDA as classifier</td><td>0.889</td></tr><tr><td>Logistic regression</td><td>0.884</td></tr><tr><td>Best possible rule</td><td>0.891</td></tr></tbody></table></div></details>
+<p class="source">Notebook: <code>notebooks/05_dimensionality_reduction/02_lda.ipynb</code></p>
+</section><section class="band model" id="tsne">
+<h2>t-SNE</h2>
+<p class="question">Can thirty columns be drawn as a map that keeps similar recordings together?</p>
+<div class="split">
+<div><h3>How it works</h3><p>Points are moved on a plane until neighbours in thirty dimensions are neighbours on the map.</p>
+<p>Data: <a href="data.html#sounds">Sounds</a>, generated for this project.</p>
+<div class="bars"><p>Sources recognised on the map (accuracy), higher is better</p><div class="bar ref"><span>PCA map</span><i><b style="width:75.2%"></b></i><strong>0.75</strong></div><div class="bar model"><span>t-SNE map</span><i><b style="width:100.0%"></b></i><strong>1.00</strong></div></div></div>
+<div class="learned"><h3>What I learned</h3><ul><li>It keeps neighbourhoods almost perfectly, much better than PCA.</li><li>Distances between groups on the map mean little. PCA keeps those better.</li><li>With a very low perplexity it draws clumps in pure noise.</li></ul><h3>Where it reaches its limit</h3><p>It has no formula for new points, so it is a tool for looking and not a step before a model.</p></div>
+</div>
+
+<div class="shots"><figure class="shot"><button type="button" aria-label="Enlarge figure"><img src="assets/figures/tsne-01_maps.png" width="1488" height="1319" loading="lazy" alt="Eight sources overlap in PCA and become eight rings in t-SNE."></button><figcaption>Eight sources overlap in PCA and become eight rings in t-SNE.</figcaption></figure><figure class="shot wide"><button type="button" aria-label="Enlarge figure"><img src="assets/figures/tsne-02_noise.png" width="1492" height="615" loading="lazy" alt="There are no groups in these data. The left map suggests some anyway."></button><figcaption>There are no groups in these data. The left map suggests some anyway.</figcaption></figure></div>
+<details><summary>All results in numbers</summary><div class="scroll"><table><thead><tr><th>method</th><th>trustworthiness</th><th>knn accuracy</th><th>group distance rank correlation</th></tr></thead><tbody><tr><td>PCA</td><td>0.866</td><td>0.753</td><td>0.774</td></tr><tr><td>t-SNE, perplexity 5</td><td>0.999</td><td>1.000</td><td>0.496</td></tr><tr><td>t-SNE, perplexity 30</td><td>1.000</td><td>1.000</td><td>0.609</td></tr><tr><td>t-SNE, perplexity 100</td><td>0.999</td><td>1.000</td><td>0.575</td></tr></tbody></table></div></details>
+<p class="source">Notebook: <code>notebooks/05_dimensionality_reduction/03_tsne.ipynb</code></p>
+</section>
+<footer class="band"><p>All data are simulated by code in this repository, so the scores say nothing about real houses,
+customers or the climate. The models come from scikit-learn. Gradient descent and several single steps are also worked out by hand in NumPy.</p></footer>
+<dialog id="zoom"><button type="button">Close</button><img alt=""></dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>

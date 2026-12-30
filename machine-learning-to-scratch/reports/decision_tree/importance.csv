@@ -1,0 +1,13 @@
+model,feature,impurity,permutation
+Full tree,income,0.2017,0.0421
+Full tree,debt_ratio,0.2587,0.0968
+Full tree,years_employed,0.1535,0.0162
+Full tree,missed_payments,0.1603,0.0887
+Full tree,age,0.1082,0.0045
+Full tree,loan_amount,0.1176,-0.0030
+Pruned tree,income,0.1742,0.0487
+Pruned tree,debt_ratio,0.3611,0.1648
+Pruned tree,years_employed,0.1126,0.0390
+Pruned tree,missed_payments,0.3520,0.1865
+Pruned tree,age,0.0000,0.0000
+Pruned tree,loan_amount,0.0000,0.0000

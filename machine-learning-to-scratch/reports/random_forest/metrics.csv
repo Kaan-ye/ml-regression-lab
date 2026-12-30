@@ -1,0 +1,5 @@
+model,accuracy,recall,roc_auc,log_loss
+Logistic regression,0.6780,0.2541,0.6591,0.6100
+Single tree (pruned),0.7268,0.4513,0.7426,0.5519
+Random forest,0.7768,0.5259,0.8301,0.4913
+True probability,0.8130,0.6490,0.8813,0.4001

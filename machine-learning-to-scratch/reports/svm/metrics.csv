@@ -1,0 +1,6 @@
+model,accuracy,macro_f1,support_vectors
+Baseline (most common result),0.6346,0.3882,
+Linear SVM,0.6346,0.3882,613
+Polynomial SVM (degree 2),0.7966,0.7876,452
+RBF SVM,0.9212,0.9147,144
+Best possible rule,0.9304,0.9253,

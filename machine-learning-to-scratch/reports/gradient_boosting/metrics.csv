@@ -1,0 +1,7 @@
+model,mae,rmse,r2
+Baseline (mean),45.1531,55.9006,-0.0000
+Linear regression,38.7605,49.5846,0.2132
+Single tree (tuned),14.4796,18.7461,0.8875
+Random forest,13.3963,16.7703,0.9100
+Gradient boosting,12.9477,16.2310,0.9157
+True mean,11.2313,14.0264,0.9370

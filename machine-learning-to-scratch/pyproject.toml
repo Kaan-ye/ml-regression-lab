@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mllab"
+version = "0.1.0"
+description = "Machine learning algorithms studied on synthetic data generated in this repository"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.10", "joblib>=1.2", "matplotlib>=3.7", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+notebooks = ["jupyterlab>=4.0", "nbformat>=5.9", "nbclient>=0.9", "ipykernel>=6.25"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mllab.site" = ["assets/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]     # matplotlib backend is set before pyplot is imported
+"tests/*" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

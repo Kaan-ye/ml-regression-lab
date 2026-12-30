@@ -1,3 +1,0 @@
-model,alpha,inner_cv_rmse
-ridge,1.0,0.7208754931275875
-lasso,0.001,0.7208709188283455

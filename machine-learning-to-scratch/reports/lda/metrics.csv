@@ -1,0 +1,6 @@
+method,accuracy
+PCA (2 components) + KNN,0.5984
+LDA (2 components) + KNN,0.8838
+LDA as classifier,0.8886
+Logistic regression,0.8840
+Best possible rule,0.8908

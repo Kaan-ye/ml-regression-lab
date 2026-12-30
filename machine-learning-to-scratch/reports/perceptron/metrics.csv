@@ -1,0 +1,7 @@
+model,accuracy
+Perceptron (worst order),0.9816
+Perceptron (mean of 20 orders),0.9909
+Perceptron (best order),0.9982
+Logistic regression,0.9874
+Linear SVM,0.9970
+True line,1.0000

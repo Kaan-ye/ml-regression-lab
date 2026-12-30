@@ -1,0 +1,15 @@
+noise_features,model,accuracy
+0,KNN,0.8375
+0,Logistic regression,0.7083
+1,KNN,0.8100
+1,Logistic regression,0.7033
+2,KNN,0.7917
+2,Logistic regression,0.7083
+5,KNN,0.7508
+5,Logistic regression,0.7000
+10,KNN,0.6933
+10,Logistic regression,0.6950
+20,KNN,0.5892
+20,Logistic regression,0.6825
+50,KNN,0.5525
+50,Logistic regression,0.6708

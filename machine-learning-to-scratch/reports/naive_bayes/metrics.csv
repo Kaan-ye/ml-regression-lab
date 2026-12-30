@@ -1,0 +1,8 @@
+model,accuracy,precision,recall,f1,roc_auc,average_precision,log_loss,data
+Baseline (nothing is spam),0.7022,0.0000,0.0000,0.0000,0.5000,0.2978,0.6093,Independent words
+Naive Bayes,0.8760,0.8079,0.7656,0.7862,0.9339,0.8710,0.2934,Independent words
+Logistic regression,0.8736,0.8172,0.7414,0.7775,0.9316,0.8687,0.2998,Independent words
+Exact probability,0.8790,0.7904,0.8079,0.7991,0.9361,0.8482,0.2845,Independent words
+Baseline (nothing is spam),0.7022,0.0000,0.0000,0.0000,0.5000,0.2978,0.6093,Repeated words
+Naive Bayes,0.8172,0.6746,0.7461,0.7085,0.8819,0.7783,0.7110,Repeated words
+Logistic regression,0.8190,0.7548,0.5809,0.6565,0.8746,0.7676,0.3951,Repeated words

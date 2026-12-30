@@ -1,0 +1,4 @@
+method,ari
+"K-Means, k = 3",0.2910
+"Single linkage, 3 clusters",0.0115
+"DBSCAN, eps = 0.4",0.9433

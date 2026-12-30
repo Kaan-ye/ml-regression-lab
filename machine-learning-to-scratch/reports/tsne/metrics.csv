@@ -1,0 +1,5 @@
+method,trustworthiness,knn_accuracy,group_distance_rank_correlation
+PCA,0.8661,0.7525,0.7739
+"t-SNE, perplexity 5",0.9990,1.0000,0.4964
+"t-SNE, perplexity 30",0.9995,1.0000,0.6092
+"t-SNE, perplexity 100",0.9995,1.0000,0.5753

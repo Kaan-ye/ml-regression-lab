@@ -1,0 +1,3 @@
+method,first_component_share,r2_verbal,r2_numerical,r2_spatial
+"PCA, unscaled",0.9612,0.9564,0.9215,0.5954
+"PCA, scaled",0.3778,0.9552,0.9215,0.8793

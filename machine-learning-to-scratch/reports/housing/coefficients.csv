@@ -1,0 +1,9 @@
+feature,coefficient,abs_coefficient
+median_income,0.7208,0.7208
+avg_rooms,-0.1461,0.1461
+avg_bedrooms,0.1453,0.1453
+house_age,0.0926,0.0926
+avg_occupancy,-0.0630,0.0630
+y_km,0.0339,0.0339
+x_km,-0.0116,0.0116
+population,0.0021,0.0021

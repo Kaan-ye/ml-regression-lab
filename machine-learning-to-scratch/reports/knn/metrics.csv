@@ -1,0 +1,6 @@
+model,accuracy,macro_f1
+Baseline (most common species),0.3806,0.1838
+Logistic regression,0.6924,0.6544
+"KNN, unscaled features",0.7340,0.7274
+"KNN, scaled features",0.8242,0.8160
+Best possible rule,0.8400,0.8317

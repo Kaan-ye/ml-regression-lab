@@ -1,0 +1,10 @@
+feature,impurity,permutation
+temperature_c,0.2184,0.1705
+load_pct,0.1121,0.0700
+speed_rpm,0.1087,0.0688
+vibration_mm_s,0.1257,0.0632
+age_months,0.1039,0.0386
+channel_1,0.0830,0.0001
+channel_2,0.0795,-0.0001
+channel_3,0.0841,0.0003
+channel_4,0.0845,0.0009

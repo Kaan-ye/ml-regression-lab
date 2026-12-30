@@ -1,0 +1,10 @@
+shift,model,accuracy
+0,Logistic regression,0.9913
+0,Neural network,0.9887
+0,KNN,0.9873
+1,Logistic regression,0.6813
+1,Neural network,0.9337
+1,KNN,0.9627
+2,Logistic regression,0.3357
+2,Neural network,0.8517
+2,KNN,0.9323
